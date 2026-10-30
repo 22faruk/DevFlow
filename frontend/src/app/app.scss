@@ -1,94 +1,150 @@
-.kanban-container {
-  font-family: system-ui, -apple-system, sans-serif;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 20px;
+/* Reset & Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-  .header {
-    margin-bottom: 20px;
-    h1 { color: #1e293b; }
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f4f5f7;
+  color: #172b4d;
+  min-height: 100vh;
+}
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Navbar */
+.main-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #0747a6;
+  color: white;
+
+  .nav-brand a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.25rem;
   }
 
-  .task-form-card {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    padding: 16px;
-    border-radius: 8px;
-    margin-bottom: 24px;
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
 
-    h3 { margin-top: 0; color: #334155; }
+    a {
+      color: #deebff;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 0.75rem;
+      border-radius: 4px;
+      transition: background 0.2s;
 
-    .task-form {
-      display: flex;
-      gap: 12px;
-      
-      input, select, button {
-        padding: 8px 12px;
-        border: 1px solid #cbd5e1;
-        border-radius: 6px;
-        font-size: 0.95rem;
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.1);
       }
 
-      input { flex: 1; }
-
-      button {
-        background: #2563eb;
+      &.active {
+        background-color: #0052cc;
         color: white;
-        border: none;
-        font-weight: 600;
-        cursor: pointer;
-
-        &:hover { background: #1d4ed8; }
       }
     }
   }
+}
 
-  .loading { color: #2563eb; font-weight: 500; }
-  .error { color: #dc2626; font-weight: 500; }
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
 
-  .board-grid {
+/* Homepage Styles */
+.home-container {
+  .hero {
+    text-align: center;
+    margin-bottom: 3rem;
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      color: #091e42;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: #5e6c84;
+    }
+  }
+
+  .navigation-cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
 
-    .column {
-      background: #f1f5f9;
-      padding: 16px;
+    .nav-card {
+      background: white;
       border-radius: 8px;
-      min-height: 450px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
 
-      h2 {
-        font-size: 1.1rem;
-        color: #475569;
-        margin-top: 0;
-        margin-bottom: 16px;
+      .card-icon {
+        font-size: 2rem;
+        margin-bottom: 1rem;
       }
 
-      .task-card {
-        background: white;
-        padding: 12px 16px;
-        border-radius: 6px;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-        margin-bottom: 12px;
+      h3 {
+        margin-bottom: 0.5rem;
+        color: #091e42;
+      }
 
-        h4 { margin: 0 0 6px 0; color: #0f172a; }
-        p { margin: 0 0 10px 0; color: #64748b; font-size: 0.9rem; }
+      p {
+        color: #5e6c84;
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+        flex: 1;
+      }
 
-        .badge {
-          font-size: 0.75rem;
-          padding: 2px 8px;
-          border-radius: 4px;
-          background: #e2e8f0;
-          color: #334155;
+      &.active {
+        border-top: 4px solid #0052cc;
+
+        &:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-link {
+          color: #0052cc;
           font-weight: 600;
         }
       }
 
-      .empty-msg {
-        color: #94a3b8;
-        font-size: 0.875rem;
-        text-align: center;
-        margin-top: 24px;
+      &.disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        background-color: #fafbfc;
+
+        .badge-upcoming {
+          align-self: flex-start;
+          background: #ebecf0;
+          color: #42526e;
+          font-size: 0.75rem;
+          padding: 0.25rem 0.5rem;
+          border-radius: 4px;
+          font-weight: 600;
+        }
       }
     }
   }

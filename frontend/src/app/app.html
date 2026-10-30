@@ -1,92 +1,43 @@
-<div class="kanban-container">
-  <header class="header">
-    <h1>DevFlow Kanban Board</h1>
+<div class="app-layout">
+  <!-- Globale Navigation -->
+  <header class="main-navbar">
+    <div class="nav-brand">
+      <a routerLink="/">🚀 <strong>DevFlow</strong></a>
+    </div>
+    <nav class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/kanban" routerLinkActive="active">Kanban Board</a>
+    </nav>
   </header>
 
-  <!-- Formular: Neuen Task anlegen -->
-  <section class="task-form-card">
-    <h3>Neuen Task anlegen</h3>
-    <form (ngSubmit)="onCreateTask()" class="task-form">
-      <input 
-        type="text" 
-        placeholder="Titel *" 
-        [(ngModel)]="newTaskTitle" 
-        name="title" 
-        required 
-      />
-      <input 
-        type="text" 
-        placeholder="Beschreibung" 
-        [(ngModel)]="newTaskDescription" 
-        name="description" 
-      />
-      <select [(ngModel)]="newTaskPriority" name="priority">
-        <option [value]="TaskPriority.Low">Low</option>
-        <option [value]="TaskPriority.Medium">Medium</option>
-        <option [value]="TaskPriority.High">High</option>
-        <option [value]="TaskPriority.Critical">Critical</option>
-      </select>
-      <button type="submit">Task erstellen</button>
-    </form>
-  </section>
+  <main class="main-content">
+    <!-- Wenn wir auf der Homepage ("/") sind, zeigen wir den Home-Inhalt -->
+    @if (isHomePage) {
+      <div class="home-container">
+        <section class="hero">
+          <h1>Willkommen bei DevFlow</h1>
+          <p>Deine Entwicklungs-Plattform mit .NET Clean Architecture & Angular Zoneless.</p>
+        </section>
 
-  <!-- Status & Fehleranzeige -->
-  @if (vm.isLoading()) {
-    <p class="loading">Lade Tasks aus PostgreSQL...</p>
-  }
+        <div class="navigation-cards">
+          <a routerLink="/kanban" class="nav-card active">
+            <div class="card-icon">📋</div>
+            <h3>Kanban Board</h3>
+            <p>Aufgaben in Echtzeit verwalten mit Signals & PostgreSQL-Anbindung.</p>
+            <span class="btn-link">Board öffnen &rarr;</span>
+          </a>
 
-  @if (vm.error()) {
-    <p class="error">{{ vm.error() }}</p>
-  }
-
-  <!-- Kanban Board Grid -->
-  <div class="board-grid">
-    <!-- Spalte 1: To Do -->
-    <div class="column">
-      <h2>To Do ({{ vm.todoTasks().length }})</h2>
-      <div class="task-list">
-        @for (task of vm.todoTasks(); track task.id) {
-          <div class="task-card">
-            <h4>{{ task.title }}</h4>
-            <p>{{ task.description }}</p>
-            <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>
+          <div class="nav-card disabled">
+            <div class="card-icon">📊</div>
+            <h3>Analytics</h3>
+            <p>Sprint-Geschwindigkeit und Metriken.</p>
+            <span class="badge-upcoming">Demnächst</span>
           </div>
-        } @empty {
-          <p class="empty-msg">Keine Tasks in To Do</p>
-        }
+        </div>
       </div>
-    </div>
+    }
 
-    <!-- Spalte 2: In Progress -->
-    <div class="column">
-      <h2>In Progress ({{ vm.inProgressTasks().length }})</h2>
-      <div class="task-list">
-        @for (task of vm.inProgressTasks(); track task.id) {
-          <div class="task-card">
-            <h4>{{ task.title }}</h4>
-            <p>{{ task.description }}</p>
-            <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>
-          </div>
-        } @empty {
-          <p class="empty-msg">Keine Tasks in Arbeit</p>
-        }
-      </div>
-    </div>
-
-    <!-- Spalte 3: Done -->
-    <div class="column">
-      <h2>Done ({{ vm.doneTasks().length }})</h2>
-      <div class="task-list">
-        @for (task of vm.doneTasks(); track task.id) {
-          <div class="task-card">
-            <h4>{{ task.title }}</h4>
-            <p>{{ task.description }}</p>
-            <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>
-          </div>
-        } @empty {
-          <p class="empty-msg">Keine erledigten Tasks</p>
-        }
-      </div>
-    </div>
-  </div>
+    <!-- Hier wird das Kanban-Board gerendert, wenn man auf /kanban ist -->
+    <router-outlet />
+  </main>
 </div>
