@@ -1,6 +1,6 @@
 ## .NET / C#
 [Bb]in/
-[Ob]j/
+[Oo]bj/
 out/
 [Tt]est[Rr]esults/
 [Ss]pec[Ff]lowBuildProcess*
@@ -12,6 +12,7 @@ out/
 .vs/
 .idea/
 .vscode/*
+**/.vscode
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
