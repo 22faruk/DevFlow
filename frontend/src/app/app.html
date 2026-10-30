@@ -1,0 +1,92 @@
+<div class="kanban-container">
+  <header class="header">
+    <h1>DevFlow Kanban Board</h1>
+  </header>
+
+  <!-- Formular: Neuen Task anlegen -->
+  <section class="task-form-card">
+    <h3>Neuen Task anlegen</h3>
+    <form (ngSubmit)="onCreateTask()" class="task-form">
+      <input 
+        type="text" 
+        placeholder="Titel *" 
+        [(ngModel)]="newTaskTitle" 
+        name="title" 
+        required 
+      />
+      <input 
+        type="text" 
+        placeholder="Beschreibung" 
+        [(ngModel)]="newTaskDescription" 
+        name="description" 
+      />
+      <select [(ngModel)]="newTaskPriority" name="priority">
+        <option [value]="TaskPriority.Low">Low</option>
+        <option [value]="TaskPriority.Medium">Medium</option>
+        <option [value]="TaskPriority.High">High</option>
+        <option [value]="TaskPriority.Critical">Critical</option>
+      </select>
+      <button type="submit">Task erstellen</button>
+    </form>
+  </section>
+
+  <!-- Status & Fehleranzeige -->
+  @if (vm.isLoading()) {
+    <p class="loading">Lade Tasks aus PostgreSQL...</p>
+  }
+
+  @if (vm.error()) {
+    <p class="error">{{ vm.error() }}</p>
+  }
+
+  <!-- Kanban Board Grid -->
+  <div class="board-grid">
+    <!-- Spalte 1: To Do -->
+    <div class="column">
+      <h2>To Do ({{ vm.todoTasks().length }})</h2>
+      <div class="task-list">
+        @for (task of vm.todoTasks(); track task.id) {
+          <div class="task-card">
+            <h4>{{ task.title }}</h4>
+            <p>{{ task.description }}</p>
+            <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>
+          </div>
+        } @empty {
+          <p class="empty-msg">Keine Tasks in To Do</p>
+        }
+      </div>
+    </div>
+
+    <!-- Spalte 2: In Progress -->
+    <div class="column">
+      <h2>In Progress ({{ vm.inProgressTasks().length }})</h2>
+      <div class="task-list">
+        @for (task of vm.inProgressTasks(); track task.id) {
+          <div class="task-card">
+            <h4>{{ task.title }}</h4>
+            <p>{{ task.description }}</p>
+            <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>
+          </div>
+        } @empty {
+          <p class="empty-msg">Keine Tasks in Arbeit</p>
+        }
+      </div>
+    </div>
+
+    <!-- Spalte 3: Done -->
+    <div class="column">
+      <h2>Done ({{ vm.doneTasks().length }})</h2>
+      <div class="task-list">
+        @for (task of vm.doneTasks(); track task.id) {
+          <div class="task-card">
+            <h4>{{ task.title }}</h4>
+            <p>{{ task.description }}</p>
+            <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>
+          </div>
+        } @empty {
+          <p class="empty-msg">Keine erledigten Tasks</p>
+        }
+      </div>
+    </div>
+  </div>
+</div>
