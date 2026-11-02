@@ -116,6 +116,8 @@
         display: flex;
         flex-direction: column;
         gap: 0.75rem;
+        flex-grow: 1; /* Macht die gesamte Spalte droppbar */
+        min-height: 100px;
 
         .empty-msg {
           color: #6b778c;
@@ -133,6 +135,19 @@
           display: flex;
           flex-direction: column;
           gap: 0.5rem;
+          box-sizing: border-box;
+          
+          user-select: none;
+          cursor: grab;
+
+          &:active {
+            cursor: grabbing;
+          }
+
+          h4, p, .badge {
+            pointer-events: none;
+            margin: 0;
+          }
 
           h4 {
             font-size: 1rem;
@@ -151,10 +166,10 @@
             border-radius: 3px;
             font-weight: 600;
 
-            &.priority-0 { background: #e3fcef; color: #006644; } /* Low */
-            &.priority-1 { background: #deebff; color: #0747a6; } /* Medium */
-            &.priority-2 { background: #fffae6; color: #ff8b00; } /* High */
-            &.priority-3 { background: #ffebe6; color: #bf2600; } /* Critical */
+            &.priority-0 { background: #e3fcef; color: #006644; }
+            &.priority-1 { background: #deebff; color: #0747a6; }
+            &.priority-2 { background: #fffae6; color: #ff8b00; }
+            &.priority-3 { background: #ffebe6; color: #bf2600; }
           }
         }
       }

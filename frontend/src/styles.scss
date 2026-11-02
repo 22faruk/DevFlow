@@ -1,1 +1,57 @@
-/* You can add global styles to this file, and also import other style files */
+// fixes font bug: cdk changes font of component during preview
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cdk-drag-preview {
+  box-sizing: border-box !important;
+  background-color: #ffffff !important;
+  padding: 1rem !important;
+  border-radius: 6px !important;
+  box-shadow: 0 8px 16px -4px rgba(9, 30, 66, 0.25), 
+              0 0 0 1px rgba(9, 30, 66, 0.08) !important;
+  
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.5rem !important;
+
+  h4, p, span {
+    margin: 0 !important;
+    font-family: inherit !important;
+  }
+
+  h4 {
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    color: #172b4d !important;
+  }
+
+  p {
+    font-size: 0.875rem !important;
+    color: #5e6c84 !important;
+  }
+
+  .badge {
+    align-self: flex-start !important;
+    font-size: 0.75rem !important;
+    padding: 0.2rem 0.5rem !important;
+    border-radius: 3px !important;
+    font-weight: 600 !important;
+
+    &.priority-0 { background: #e3fcef !important; color: #006644 !important; }
+    &.priority-1 { background: #deebff !important; color: #0747a6 !important; }
+    &.priority-2 { background: #fffae6 !important; color: #ff8b00 !important; }
+    &.priority-3 { background: #ffebe6 !important; color: #bf2600 !important; }
+  }
+}
+
+.cdk-drag-placeholder {
+  opacity: 0.2 !important;
+}
+
+.cdk-drag-animating {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1) !important;
+}

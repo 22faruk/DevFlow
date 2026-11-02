@@ -27,3 +27,8 @@ export interface CreateTaskCommand {
   priority: TaskPriority;
   boardId: string;
 }
+
+export interface UpdateTaskCommand {
+  id: string,
+  status: TaskStatus
+}

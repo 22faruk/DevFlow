@@ -41,12 +41,16 @@
 
   <!-- Board Grid -->
   <div class="board-grid">
-    <!-- To Do Spalte -->
+    <!-- To Do Column -->
     <div class="column">
       <h2>To Do ({{ todoTasks().length }})</h2>
-      <div class="task-list">
+      <div 
+        cdkDropList 
+        [cdkDropListData]="todoTasks()" 
+        (cdkDropListDropped)="drop($event)" 
+        class="task-list">
         @for (task of todoTasks(); track task.id) {
-          <div class="task-card">
+          <div class="task-card" cdkDrag>
             <h4>{{ task.title }}</h4>
             <p>{{ task.description }}</p>
             <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>
@@ -57,12 +61,16 @@
       </div>
     </div>
 
-    <!-- In Progress Spalte -->
+    <!-- In Progress Column -->
     <div class="column">
       <h2>In Progress ({{ inProgressTasks().length }})</h2>
-      <div class="task-list">
+      <div 
+        cdkDropList 
+        [cdkDropListData]="inProgressTasks()" 
+        (cdkDropListDropped)="drop($event)" 
+        class="task-list">
         @for (task of inProgressTasks(); track task.id) {
-          <div class="task-card">
+          <div class="task-card" cdkDrag>
             <h4>{{ task.title }}</h4>
             <p>{{ task.description }}</p>
             <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>
@@ -73,12 +81,16 @@
       </div>
     </div>
 
-    <!-- Done Spalte -->
+    <!-- Done Column -->
     <div class="column">
       <h2>Done ({{ doneTasks().length }})</h2>
-      <div class="task-list">
+      <div 
+        cdkDropList 
+        [cdkDropListData]="doneTasks()" 
+        (cdkDropListDropped)="drop($event)" 
+        class="task-list">
         @for (task of doneTasks(); track task.id) {
-          <div class="task-card">
+          <div class="task-card" cdkDrag>
             <h4>{{ task.title }}</h4>
             <p>{{ task.description }}</p>
             <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>

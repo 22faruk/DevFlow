@@ -1,13 +1,14 @@
 import { Component, OnInit, signal, computed, inject } from '@angular/core';
+import {CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray} from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { TaskDto, CreateTaskCommand, TaskPriority, TaskStatus } from './task.model';
+import { TaskDto, CreateTaskCommand, UpdateTaskCommand, TaskPriority, TaskStatus } from './task.model';
 
 @Component({
   selector: 'app-kanban',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, CdkDropList, CdkDrag],
   templateUrl: './kanban.html',
   styleUrl: './kanban.scss'
 })
@@ -61,6 +62,14 @@ export class KanbanComponent implements OnInit {
     });
   }
 
+  drop(event: CdkDragDrop<TaskDto[]>) {
+    this.tasks.update((currentTasks) => {
+      const updatedTasks = [...currentTasks];
+      moveItemInArray(updatedTasks, event.previousIndex, event.currentIndex);
+      return updatedTasks;
+    })
+  }
+
   onCreateTask(): void {
     if (!this.newTaskTitle.trim()) return;
 
@@ -86,4 +95,10 @@ export class KanbanComponent implements OnInit {
       }
     });
   }
+
+  /*onTaskDrop(): void {
+    const command: UpdateTaskCommand = {
+
+    }
+  }*/
 }
