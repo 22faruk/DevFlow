@@ -1,128 +1,165 @@
-<div class="kanban-container">
-  <header class="header">
-    <h1>DevFlow Kanban Board</h1>
-  </header>
+<mat-sidenav-container class="kanban-container-layout">
+  
+  <!-- AUFKLAPPBARE SIDEBAR -->
+  <mat-sidenav 
+    #sidenav 
+    mode="side" 
+    [opened]="isSidebarOpen()" 
+    class="kanban-sidebar">
+    
+    <div class="sidebar-header">
+      <h3>Boards</h3>
+      <!-- Button zum Schließen der Sidebar -->
+      <button mat-icon-button (click)="sidenav.close()">
+        ✕
+      </button>
+    </div>
+    
+    <div class="sidebar-content">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Board auswählen</mat-label>
+        <mat-select [value]="boardId" (selectionChange)="onBoardChange($event.value)">
+          <mat-option value="3fa85f64-5717-4562-b3fc-2c963f66afa6">Haupt-Board</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </mat-sidenav>
 
-  <!-- Formular -->
-  <section class="task-form-card">
-    <h3>Neuen Task anlegen</h3>
-    <form (ngSubmit)="onCreateTask()" class="task-form">
-      <input 
-        type="text" 
-        placeholder="Titel *" 
-        [(ngModel)]="newTaskTitle" 
-        name="title" 
-        required 
-      />
-      <input 
-        type="text" 
-        placeholder="Beschreibung" 
-        [(ngModel)]="newTaskDescription" 
-        name="description" 
-      />
-      <select [(ngModel)]="newTaskPriority" name="priority">
-        <option [value]="TaskPriority.Low">Low</option>
-        <option [value]="TaskPriority.Medium">Medium</option>
-        <option [value]="TaskPriority.High">High</option>
-        <option [value]="TaskPriority.Critical">Critical</option>
-      </select>
-      <button type="submit">Task erstellen</button>
-    </form>
-  </section>
+  <mat-sidenav-content class="kanban-main">
+    
+    <!-- Button zum Aufklappen der Sidebar -->
+    <button mat-raised-button color="primary" (click)="sidenav.toggle()" class="toggle-btn">
+      ☰
+    </button>
 
-  <!-- Status & Fehler -->
-  @if (isLoading()) {
-    <p class="loading">Lade Tasks aus PostgreSQL...</p>
-  }
+    <div class="kanban-container">
+    <header class="header">
+      <h1>DevFlow Kanban Board</h1>
+    </header>
 
-  @if (error()) {
-    <p class="error">{{ error() }}</p>
-  }
+    <!-- Formular -->
+    <section class="task-form-card">
+      <h3>Neuen Task anlegen</h3>
+      <form (ngSubmit)="onCreateTask()" class="task-form">
+        <input 
+          type="text" 
+          placeholder="Titel *" 
+          [(ngModel)]="newTaskTitle" 
+          name="title" 
+          required 
+        />
+        <input 
+          type="text" 
+          placeholder="Beschreibung" 
+          [(ngModel)]="newTaskDescription" 
+          name="description" 
+        />
+        <select [(ngModel)]="newTaskPriority" name="priority">
+          <option [value]="TaskPriority.Low">Low</option>
+          <option [value]="TaskPriority.Medium">Medium</option>
+          <option [value]="TaskPriority.High">High</option>
+          <option [value]="TaskPriority.Critical">Critical</option>
+        </select>
+        <button type="submit">Task erstellen</button>
+      </form>
+    </section>
 
-  <!-- Board Grid -->
-  <div class="board-grid">
-    <!-- To Do Column -->
-    <div class="column">
-      <h2>To Do ({{ todoTasks().length }})</h2>
-      <div 
-        cdkDropList id="todo-list"
-        [cdkDropListConnectedTo]="['progress-list']"
-        [cdkDropListData]="todoTasks()" 
-        (cdkDropListDropped)="drop($event)" 
-        class="task-list">
-        @for (task of todoTasks(); track task.id) {
-          <div cdkDrag [cdkDragData]="task" class="task-card">
-            <h4>{{ task.title }}</h4>
-            <p>{{ task.description }}</p>
-            <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>
-          </div>
-        } @empty {
-          <p class="empty-msg">Keine Tasks in To Do</p>
-        }
+    <!-- Status & Fehler -->
+    @if (isLoading()) {
+      <p class="loading">Lade Tasks aus PostgreSQL...</p>
+    }
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    <!-- Board Grid -->
+    <div class="board-grid">
+      <!-- To Do Column -->
+      <div class="column">
+        <h2>To Do ({{ todoTasks().length }})</h2>
+        <div 
+          cdkDropList id="todo-list"
+          [cdkDropListConnectedTo]="['progress-list']"
+          [cdkDropListData]="todoTasks()" 
+          (cdkDropListDropped)="drop($event)" 
+          class="task-list">
+          @for (task of todoTasks(); track task.id) {
+            <div cdkDrag [cdkDragData]="task" class="task-card">
+              <h4>{{ task.title }}</h4>
+              <p>{{ task.description }}</p>
+              <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>
+            </div>
+          } @empty {
+            <p class="empty-msg">Keine Tasks in To Do</p>
+          }
+        </div>
+      </div>
+
+      <!-- In Progress Column -->
+      <div class="column">
+        <h2>In Progress ({{ inProgressTasks().length }})</h2>
+        <div 
+          cdkDropList id="progress-list"
+          [cdkDropListConnectedTo]="['todo-list', 'review-list']"
+          [cdkDropListData]="inProgressTasks()" 
+          (cdkDropListDropped)="drop($event)" 
+          class="task-list">
+          @for (task of inProgressTasks(); track task.id) {
+            <div cdkDrag [cdkDragData]="task" class="task-card">
+              <h4>{{ task.title }}</h4>
+              <p>{{ task.description }}</p>
+              <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>
+            </div>
+          } @empty {
+            <p class="empty-msg">Keine Tasks in Arbeit</p>
+          }
+        </div>
+      </div>
+
+      <!-- InReview Column -->
+      <div class="column">
+        <h2>In Review ({{ inReviewTasks().length }})</h2>
+        <div 
+          cdkDropList id="review-list"
+          [cdkDropListConnectedTo]="['todo-list', 'progress-list', 'done-list']"
+          [cdkDropListData]="inReviewTasks()" 
+          (cdkDropListDropped)="drop($event)" 
+          class="task-list">
+          @for (task of inReviewTasks(); track task.id) {
+            <div cdkDrag [cdkDragData]="task" class="task-card">
+              <h4>{{ task.title }}</h4>
+              <p>{{ task.description }}</p>
+              <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>
+            </div>
+          } @empty {
+            <p class="empty-msg">Keine erledigten Tasks</p>
+          }
+        </div>
+      </div>
+
+      <!-- Done Column -->
+      <div class="column">
+        <h2>Done ({{ doneTasks().length }})</h2>
+        <div 
+          cdkDropList id="done-list"
+          [cdkDropListConnectedTo]="['todo-list', 'progress-list', 'review-list']"
+          [cdkDropListData]="doneTasks()" 
+          (cdkDropListDropped)="drop($event)" 
+          class="task-list">
+          @for (task of doneTasks(); track task.id) {
+            <div cdkDrag [cdkDragData]="task" class="task-card">
+              <h4>{{ task.title }}</h4>
+              <p>{{ task.description }}</p>
+              <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>
+            </div>
+          } @empty {
+            <p class="empty-msg">Keine erledigten Tasks</p>
+          }
+        </div>
       </div>
     </div>
-
-    <!-- In Progress Column -->
-    <div class="column">
-      <h2>In Progress ({{ inProgressTasks().length }})</h2>
-      <div 
-        cdkDropList id="progress-list"
-        [cdkDropListConnectedTo]="['todo-list', 'review-list']"
-        [cdkDropListData]="inProgressTasks()" 
-        (cdkDropListDropped)="drop($event)" 
-        class="task-list">
-        @for (task of inProgressTasks(); track task.id) {
-          <div cdkDrag [cdkDragData]="task" class="task-card">
-            <h4>{{ task.title }}</h4>
-            <p>{{ task.description }}</p>
-            <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>
-          </div>
-        } @empty {
-          <p class="empty-msg">Keine Tasks in Arbeit</p>
-        }
-      </div>
+  
     </div>
-
-    <!-- InReview Column -->
-    <div class="column">
-      <h2>In Review ({{ inReviewTasks().length }})</h2>
-      <div 
-        cdkDropList id="review-list"
-        [cdkDropListConnectedTo]="['todo-list', 'progress-list', 'done-list']"
-        [cdkDropListData]="inReviewTasks()" 
-        (cdkDropListDropped)="drop($event)" 
-        class="task-list">
-        @for (task of inReviewTasks(); track task.id) {
-          <div cdkDrag [cdkDragData]="task" class="task-card">
-            <h4>{{ task.title }}</h4>
-            <p>{{ task.description }}</p>
-            <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>
-          </div>
-        } @empty {
-          <p class="empty-msg">Keine erledigten Tasks</p>
-        }
-      </div>
-    </div>
-
-    <!-- Done Column -->
-    <div class="column">
-      <h2>Done ({{ doneTasks().length }})</h2>
-      <div 
-        cdkDropList id="done-list"
-        [cdkDropListConnectedTo]="['todo-list', 'progress-list', 'review-list']"
-        [cdkDropListData]="doneTasks()" 
-        (cdkDropListDropped)="drop($event)" 
-        class="task-list">
-        @for (task of doneTasks(); track task.id) {
-          <div cdkDrag [cdkDragData]="task" class="task-card">
-            <h4>{{ task.title }}</h4>
-            <p>{{ task.description }}</p>
-            <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>
-          </div>
-        } @empty {
-          <p class="empty-msg">Keine erledigten Tasks</p>
-        }
-      </div>
-    </div>
-  </div>
-</div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

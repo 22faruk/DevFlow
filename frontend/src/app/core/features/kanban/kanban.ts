@@ -2,22 +2,31 @@ import { Component, OnInit, signal, computed, inject } from '@angular/core';
 import {CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray, transferArrayItem} from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { TaskDto, CreateTaskCommand, UpdateTaskCommand, TaskPriority, TaskStatus } from './task.model';
+import { TaskService } from './services/task-service';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import {MatSelectModule} from '@angular/material/select';
+import { SelectionChange } from '@angular/cdk/collections';
+import { MatSidenavModule } from '@angular/material/sidenav';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-kanban',
   standalone: true,
-  imports: [CommonModule, FormsModule, CdkDropList, CdkDrag],
+  imports: [CommonModule, FormsModule, CdkDropList, CdkDrag, MatFormFieldModule, MatSelectModule, MatSidenavModule, MatButtonModule, MatIconModule],
   templateUrl: './kanban.html',
   styleUrl: './kanban.scss'
 })
 export class KanbanComponent implements OnInit {
   private readonly http = inject(HttpClient);
+  private readonly taskService = inject(TaskService);
   private readonly baseUrl = 'http://localhost:5047/api/tasks';
   readonly boardId = '3fa85f64-5717-4562-b3fc-2c963f66afa6';
 
   // State Management via Signals
+  isSidebarOpen = signal(false);
   readonly tasks = signal<TaskDto[]>([]);
   readonly isLoading = signal(false);
   readonly error = signal<string | null>(null);
@@ -54,12 +63,12 @@ export class KanbanComponent implements OnInit {
 
   loadTasks(): void {
     this.isLoading.set(true);
-    this.http.get<TaskDto[]>(`${this.baseUrl}/board/${this.boardId}`).subscribe({
+    this.taskService.getTasksByBoardId().subscribe({
       next: (data) => {
         this.tasks.set(data);
         this.isLoading.set(false);
       },
-      error: (err) => {
+      error: (err: HttpErrorResponse) => {
         this.error.set('Fehler beim Laden der Tasks');
         this.isLoading.set(false);
         console.error(err);
@@ -91,16 +100,17 @@ export class KanbanComponent implements OnInit {
       id: event.item.data.id,
       newStatus: newStatus
     }
-    
-    this.http.post<TaskDto>(`${this.baseUrl}/status`, command).subscribe({
+
+    this.taskService.changeStatus(command).subscribe({
       next: () => {
         console.log('Status changed in PostgreSQL')
-      },
-      error: (err) => {
-        console.error('Error while changing status: ', err)
         this.loadTasks();
+      },
+      error: (err: HttpErrorResponse) => {
+        console.error('Error while changing status: ', err)
       }
-    })
+    });
+    
   }
 
   private getStatusFromContainerId(id: string): TaskStatus {
@@ -122,7 +132,7 @@ export class KanbanComponent implements OnInit {
       boardId: this.boardId
     };
 
-    this.http.post<TaskDto>(this.baseUrl, command).subscribe({
+    this.taskService.createTask(command).subscribe({
       next: (newTask) => {
         this.tasks.update(list => [...list, newTask]);
         
@@ -131,16 +141,14 @@ export class KanbanComponent implements OnInit {
         this.newTaskDescription = '';
         this.newTaskPriority = TaskPriority.Medium;
       },
-      error: (err) => {
+      error: (err: HttpErrorResponse) => {
         this.error.set('Fehler beim Erstellen des Tasks');
         console.error(err);
       }
     });
   }
 
-  /*onTaskDrop(): void {
-    const command: UpdateTaskCommand = {
-
-    }
-  }*/
+  onBoardChange(event: SelectionChange<string>) {
+    
+  }
 }

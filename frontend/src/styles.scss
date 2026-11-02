@@ -1,8 +1,47 @@
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: light;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+  height: 100%;
+}
 // fixes font bug: cdk changes font of component during preview
-html, body {
+html,
+body {
   height: 100%;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -11,14 +50,17 @@ html, body {
   background-color: #ffffff !important;
   padding: 1rem !important;
   border-radius: 6px !important;
-  box-shadow: 0 8px 16px -4px rgba(9, 30, 66, 0.25), 
-              0 0 0 1px rgba(9, 30, 66, 0.08) !important;
-  
+  box-shadow:
+    0 8px 16px -4px rgba(9, 30, 66, 0.25),
+    0 0 0 1px rgba(9, 30, 66, 0.08) !important;
+
   display: flex !important;
   flex-direction: column !important;
   gap: 0.5rem !important;
 
-  h4, p, span {
+  h4,
+  p,
+  span {
     margin: 0 !important;
     font-family: inherit !important;
   }
@@ -41,10 +83,22 @@ html, body {
     border-radius: 3px !important;
     font-weight: 600 !important;
 
-    &.priority-0 { background: #e3fcef !important; color: #006644 !important; }
-    &.priority-1 { background: #deebff !important; color: #0747a6 !important; }
-    &.priority-2 { background: #fffae6 !important; color: #ff8b00 !important; }
-    &.priority-3 { background: #ffebe6 !important; color: #bf2600 !important; }
+    &.priority-0 {
+      background: #e3fcef !important;
+      color: #006644 !important;
+    }
+    &.priority-1 {
+      background: #deebff !important;
+      color: #0747a6 !important;
+    }
+    &.priority-2 {
+      background: #fffae6 !important;
+      color: #ff8b00 !important;
+    }
+    &.priority-3 {
+      background: #ffebe6 !important;
+      color: #bf2600 !important;
+    }
   }
 }
 

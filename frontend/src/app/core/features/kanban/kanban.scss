@@ -1,3 +1,39 @@
+/* Der gesamte Container spannt sich über die verfügbare Höhe */
+.kanban-container-layout {
+  height: calc(100vh - 64px); /* Anpassen an deine Top-Navbar-Höhe */
+  width: 100%;
+}
+
+/* Sidebar Styling */
+.kanban-sidebar {
+  width: 280px;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border-right: 1px solid #e0e0e0;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.sidebar-header h3 {
+  margin: 0;
+}
+
+/* Toggle Button Styling */
+.toggle-btn {
+  margin-bottom: 1rem;
+}
+
+.kanban-main {
+  padding: 1.5rem;
+  background-color: #f8fafc;
+}
+
 .kanban-container {
   display: flex;
   flex-direction: column;
