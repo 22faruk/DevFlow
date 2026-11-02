@@ -1,5 +1,7 @@
+using System.Text.Json.Serialization;
 using Application.Common;
 using Application.Tasks.Commands.CreateTask;
+using Application.Tasks.Commands.UpdateTaskStatus;
 using Application.Tasks.DTOs;
 using Application.Tasks.Queries.GetTasksByBoard;
 using Domain.Interfaces;
@@ -20,6 +22,15 @@ builder.Services.AddCors(options =>
     });
 });
 
+builder.Services
+    .AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(
+            new JsonStringEnumConverter()
+        );
+    });
+
 
 // 1. PostgreSQL DbContext registrieren
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
@@ -32,6 +43,7 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 
 // 3. CQRS Handler registrieren
 builder.Services.AddScoped<ICommandHandler<CreateTaskCommand, TaskDto>, CreateTaskCommandHandler>();
+builder.Services.AddScoped<ICommandHandler<UpdateTaskCommand, TaskDto>, UpdateTaskCommandHandler>();
 builder.Services.AddScoped<IQueryHandler<GetTasksByBoardQuery, IEnumerable<TaskDto>>, GetTasksByBoardQueryHandler>();
 
 builder.Services.AddControllers();

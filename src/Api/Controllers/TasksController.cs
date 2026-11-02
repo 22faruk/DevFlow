@@ -1,5 +1,6 @@
 using Application.Common;
 using Application.Tasks.Commands.CreateTask;
+using Application.Tasks.Commands.UpdateTaskStatus;
 using Application.Tasks.DTOs;
 using Application.Tasks.Queries.GetTasksByBoard;
 using Microsoft.AspNetCore.Mvc;
@@ -11,13 +12,16 @@ namespace Api.Controllers;
 public class TasksController : ControllerBase
 {
     private readonly ICommandHandler<CreateTaskCommand, TaskDto> _createTaskHandler;
+    private readonly ICommandHandler<UpdateTaskCommand, TaskDto> _updateTaskHandler;
     private readonly IQueryHandler<GetTasksByBoardQuery, IEnumerable<TaskDto>> _getTasksByBoardHandler;
 
     public TasksController(
         ICommandHandler<CreateTaskCommand, TaskDto> createTaskHandler,
+        ICommandHandler<UpdateTaskCommand, TaskDto> updateTaskHandler,
         IQueryHandler<GetTasksByBoardQuery, IEnumerable<TaskDto>> getTasksByBoardHandler)
     {
         _createTaskHandler = createTaskHandler;
+        _updateTaskHandler = updateTaskHandler;
         _getTasksByBoardHandler = getTasksByBoardHandler;
     }
 
@@ -47,5 +51,19 @@ public class TasksController : ControllerBase
         var result = await _getTasksByBoardHandler.HandleAsync(query, cancellationToken);
         
         return Ok(result);
+    }
+
+    [HttpPost("status")]
+    public async Task<ActionResult<TaskDto>> ChangeStatus([FromBody]UpdateTaskCommand command, CancellationToken cancellationToken)
+    {
+        try
+        {
+           var result = await _updateTaskHandler.HandleAsync(command, cancellationToken);
+           return Ok(result); 
+        }
+        catch (Exception e)
+        {
+            return NotFound(e.Message);
+        }
     }
 }

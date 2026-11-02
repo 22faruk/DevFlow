@@ -45,12 +45,13 @@
     <div class="column">
       <h2>To Do ({{ todoTasks().length }})</h2>
       <div 
-        cdkDropList 
+        cdkDropList id="todo-list"
+        [cdkDropListConnectedTo]="['progress-list']"
         [cdkDropListData]="todoTasks()" 
         (cdkDropListDropped)="drop($event)" 
         class="task-list">
         @for (task of todoTasks(); track task.id) {
-          <div class="task-card" cdkDrag>
+          <div cdkDrag [cdkDragData]="task" class="task-card">
             <h4>{{ task.title }}</h4>
             <p>{{ task.description }}</p>
             <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>
@@ -65,12 +66,13 @@
     <div class="column">
       <h2>In Progress ({{ inProgressTasks().length }})</h2>
       <div 
-        cdkDropList 
+        cdkDropList id="progress-list"
+        [cdkDropListConnectedTo]="['todo-list', 'review-list']"
         [cdkDropListData]="inProgressTasks()" 
         (cdkDropListDropped)="drop($event)" 
         class="task-list">
         @for (task of inProgressTasks(); track task.id) {
-          <div class="task-card" cdkDrag>
+          <div cdkDrag [cdkDragData]="task" class="task-card">
             <h4>{{ task.title }}</h4>
             <p>{{ task.description }}</p>
             <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>
@@ -81,16 +83,38 @@
       </div>
     </div>
 
+    <!-- InReview Column -->
+    <div class="column">
+      <h2>In Review ({{ inReviewTasks().length }})</h2>
+      <div 
+        cdkDropList id="review-list"
+        [cdkDropListConnectedTo]="['todo-list', 'progress-list', 'done-list']"
+        [cdkDropListData]="inReviewTasks()" 
+        (cdkDropListDropped)="drop($event)" 
+        class="task-list">
+        @for (task of inReviewTasks(); track task.id) {
+          <div cdkDrag [cdkDragData]="task" class="task-card">
+            <h4>{{ task.title }}</h4>
+            <p>{{ task.description }}</p>
+            <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>
+          </div>
+        } @empty {
+          <p class="empty-msg">Keine erledigten Tasks</p>
+        }
+      </div>
+    </div>
+
     <!-- Done Column -->
     <div class="column">
       <h2>Done ({{ doneTasks().length }})</h2>
       <div 
-        cdkDropList 
+        cdkDropList id="done-list"
+        [cdkDropListConnectedTo]="['todo-list', 'progress-list', 'review-list']"
         [cdkDropListData]="doneTasks()" 
         (cdkDropListDropped)="drop($event)" 
         class="task-list">
         @for (task of doneTasks(); track task.id) {
-          <div class="task-card" cdkDrag>
+          <div cdkDrag [cdkDragData]="task" class="task-card">
             <h4>{{ task.title }}</h4>
             <p>{{ task.description }}</p>
             <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>

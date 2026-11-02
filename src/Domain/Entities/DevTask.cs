@@ -2,10 +2,10 @@ namespace Domain.Entities;
 
 public enum TaskStatus
 {
-    Todo,
-    InProgress,
-    InReview,
-    Done
+    Todo = 0,
+    InProgress = 1,
+    InReview = 2,
+    Done = 3
 }
 
 public enum TaskPriority

@@ -1,5 +1,5 @@
 import { Component, OnInit, signal, computed, inject } from '@angular/core';
-import {CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray} from '@angular/cdk/drag-drop';
+import {CdkDrag, CdkDragDrop, CdkDropList, moveItemInArray, transferArrayItem} from '@angular/cdk/drag-drop';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
@@ -30,10 +30,15 @@ export class KanbanComponent implements OnInit {
   readonly inProgressTasks = computed(() => 
     this.tasks().filter(t => t.status === TaskStatus.InProgress)
   );
+
+  readonly inReviewTasks = computed(() => 
+    this.tasks().filter(t => t.status === TaskStatus.InReview)
+  );
   
   readonly doneTasks = computed(() => 
     this.tasks().filter(t => t.status === TaskStatus.Done)
   );
+  
 
   // Formular-State für Two-Way Binding [(ngModel)]
   newTaskTitle = '';
@@ -63,11 +68,48 @@ export class KanbanComponent implements OnInit {
   }
 
   drop(event: CdkDragDrop<TaskDto[]>) {
-    this.tasks.update((currentTasks) => {
-      const updatedTasks = [...currentTasks];
-      moveItemInArray(updatedTasks, event.previousIndex, event.currentIndex);
-      return updatedTasks;
+    if(event.previousContainer == event.container)
+    {
+      this.tasks.update((currentTasks) => {
+        const updated = [...currentTasks];
+        moveItemInArray(updated, event.previousIndex, event.currentIndex);
+        return updated;
+      })
+    }
+
+    const movedTask = event.previousContainer.data[event.previousIndex];
+    const newStatus = this.getStatusFromContainerId(event.container.id);
+    console.log(newStatus)
+
+    this.tasks.update((currentTasks) => 
+      currentTasks.map((task) => 
+        task.id === movedTask.id ? {...task, status: newStatus}: task
+     )
+    );
+
+    const command: UpdateTaskCommand = {
+      id: event.item.data.id,
+      newStatus: newStatus
+    }
+    
+    this.http.post<TaskDto>(`${this.baseUrl}/status`, command).subscribe({
+      next: () => {
+        console.log('Status changed in PostgreSQL')
+      },
+      error: (err) => {
+        console.error('Error while changing status: ', err)
+        this.loadTasks();
+      }
     })
+  }
+
+  private getStatusFromContainerId(id: string): TaskStatus {
+    switch(id) {
+      case 'progress-list': return TaskStatus.InProgress;
+      case 'done-list': return TaskStatus.Done;
+      case 'review-list': return TaskStatus.InReview;
+      default: return TaskStatus.Todo;
+    }
   }
 
   onCreateTask(): void {

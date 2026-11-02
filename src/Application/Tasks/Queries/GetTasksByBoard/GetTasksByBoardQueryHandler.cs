@@ -25,8 +25,8 @@ public class GetTasksByBoardQueryHandler : IQueryHandler<GetTasksByBoardQuery, I
                 task.Id,
                 task.Title,
                 task.Description,
-                task.Status.ToString(),
-                task.Priority.ToString(),
+                task.Status,
+                task.Priority,
                 task.BoardId,
                 task.CreatedAt
             ));

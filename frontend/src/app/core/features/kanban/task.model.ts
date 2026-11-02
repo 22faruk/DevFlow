@@ -8,6 +8,7 @@ export enum TaskPriority {
 export enum TaskStatus {
   Todo = 'Todo',
   InProgress = 'InProgress',
+  InReview = 'InReview',
   Done = 'Done'
 }
 
@@ -30,5 +31,5 @@ export interface CreateTaskCommand {
 
 export interface UpdateTaskCommand {
   id: string,
-  status: TaskStatus
+  newStatus: TaskStatus
 }
