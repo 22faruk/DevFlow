@@ -8,14 +8,13 @@ import { CreateTaskCommand, TaskDto, UpdateTaskCommand } from '../task.model';
 export class TaskService {
     private readonly http = inject(HttpClient);
     private readonly baseUrl = 'http://localhost:5047/api/tasks';
-    readonly boardId = '3fa85f64-5717-4562-b3fc-2c963f66afa6';
 
     changeStatus(command: UpdateTaskCommand) {
         return this.http.post<TaskDto>(`${this.baseUrl}/status`, command);
     }
 
-    getTasksByBoardId() {
-        return this.http.get<TaskDto[]>(`${this.baseUrl}/board/${this.boardId}`)
+    getTasksByBoardId(boardId: string) {
+        return this.http.get<TaskDto[]>(`${this.baseUrl}/board/${boardId}`)
     }
 
     createTask(command: CreateTaskCommand) {

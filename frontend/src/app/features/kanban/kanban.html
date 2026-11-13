@@ -16,8 +16,10 @@
     <div class="sidebar-content">
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Board auswählen</mat-label>
-        <mat-select [value]="boardId" (selectionChange)="onBoardChange($event.value)">
-          <mat-option value="3fa85f64-5717-4562-b3fc-2c963f66afa6">Haupt-Board</mat-option>
+        <mat-select [value]="selectedBoardId()" (selectionChange)="onBoardChange($event.value)">
+          @for (board of boards(); track board.id) {
+            <mat-option [value]="board.id">{{ board.name }}</mat-option>
+          }
         </mat-select>
       </mat-form-field>
     </div>

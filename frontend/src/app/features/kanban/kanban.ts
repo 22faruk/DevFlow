@@ -7,10 +7,11 @@ import { TaskDto, CreateTaskCommand, UpdateTaskCommand, TaskPriority, TaskStatus
 import { TaskService } from './services/task-service';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import {MatSelectModule} from '@angular/material/select';
-import { SelectionChange } from '@angular/cdk/collections';
 import { MatSidenavModule } from '@angular/material/sidenav';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { BoardService } from './services/board-service';
+import { BoardDto } from './board.model';
 
 @Component({
   selector: 'app-kanban',
@@ -22,11 +23,13 @@ import { MatIconModule } from '@angular/material/icon';
 export class KanbanComponent implements OnInit {
   private readonly http = inject(HttpClient);
   private readonly taskService = inject(TaskService);
+  private readonly boardService = inject(BoardService);
   private readonly baseUrl = 'http://localhost:5047/api/tasks';
-  readonly boardId = '3fa85f64-5717-4562-b3fc-2c963f66afa6';
 
   // State Management via Signals
   isSidebarOpen = signal(false);
+  readonly selectedBoardId = signal<string | null>(null);
+  readonly boards = signal<BoardDto[]>([]);
   readonly tasks = signal<TaskDto[]>([]);
   readonly isLoading = signal(false);
   readonly error = signal<string | null>(null);
@@ -58,12 +61,15 @@ export class KanbanComponent implements OnInit {
   readonly TaskStatus = TaskStatus;
 
   ngOnInit(): void {
-    this.loadTasks();
+    this.loadBoards();
   }
 
   loadTasks(): void {
+    const boardId = this.selectedBoardId();
+    if (!boardId) return;
+
     this.isLoading.set(true);
-    this.taskService.getTasksByBoardId().subscribe({
+    this.taskService.getTasksByBoardId(boardId).subscribe({
       next: (data) => {
         this.tasks.set(data);
         this.isLoading.set(false);
@@ -71,6 +77,20 @@ export class KanbanComponent implements OnInit {
       error: (err: HttpErrorResponse) => {
         this.error.set('Fehler beim Laden der Tasks');
         this.isLoading.set(false);
+        console.error(err);
+      }
+    });
+  }
+
+  loadBoards(): void {
+    this.boardService.getBoards().subscribe({
+      next: (data) => {
+        this.boards.set(data);
+        // Erstes Board vorwählen, falls noch keins gewählt ist
+        if (data.length && !this.selectedBoardId()) this.onBoardChange(data[0].id);
+      },
+      error: (err: HttpErrorResponse) => {
+        this.error.set('Fehler beim Laden der Boards');
         console.error(err);
       }
     });
@@ -123,13 +143,14 @@ export class KanbanComponent implements OnInit {
   }
 
   onCreateTask(): void {
-    if (!this.newTaskTitle.trim()) return;
+    const boardId = this.selectedBoardId();
+    if (!this.newTaskTitle.trim() || !boardId) return;
 
     const command: CreateTaskCommand = {
       title: this.newTaskTitle,
       description: this.newTaskDescription,
       priority: Number(this.newTaskPriority),
-      boardId: this.boardId
+      boardId
     };
 
     this.taskService.createTask(command).subscribe({
@@ -148,7 +169,8 @@ export class KanbanComponent implements OnInit {
     });
   }
 
-  onBoardChange(event: SelectionChange<string>) {
-    
+  onBoardChange(boardId: string): void {
+    this.selectedBoardId.set(boardId);
+    this.loadTasks();
   }
 }
