@@ -19,6 +19,10 @@ html {
   );
 }
 
+.mat-drawer-inner-container {
+  overflow-x: hidden !important;
+}
+
 body {
   // Default the application to a light color theme. This can be changed to
   // `dark` to enable the dark color theme, or to `light dark` to defer to the
@@ -28,14 +32,90 @@ body {
   // Set a default background, font and text colors for the application using
   // Angular Material's system-level CSS variables. Learn more about these
   // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
+  background-color: var(--bg);
+  color: var(--ink);
   font: var(--mat-sys-body-medium);
 
   // Reset the user agent margin.
   margin: 0;
   height: 100%;
 }
+
+// Gemeinsames Design-System: gleiche Bausteine in jeder View
+:root {
+  --bg: #f6f7f9;
+  --surface: #fff;
+  --border: #e3e6ec;
+  --ink: #1d2433;
+  --muted: #667085;
+  --accent: #3157d5;
+  --accent-soft: #e8edfc;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+h1, h2, h3, h4, p { margin: 0; }
+
+.page-header {
+  margin-bottom: var(--space-5);
+  h1 { font-size: 1.75rem; font-weight: 700; }
+  .subtitle { color: var(--muted); margin-top: 0.5rem; }
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+
+  h3 { font-size: 1rem; font-weight: 600; margin-bottom: var(--space-3); }
+}
+
+.btn {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  &:hover { filter: brightness(1.1); }
+}
+
+input, select {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font: inherit;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.badge {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+
+  &.priority-Low { background: #e3f6ec; color: #0a6b3d; }
+  &.priority-Medium { background: var(--accent-soft); color: var(--accent); }
+  &.priority-High { background: #fff3d6; color: #8a5a00; }
+  &.priority-Critical { background: #fdecec; color: #b42318; }
+}
+
 // fixes font bug: cdk changes font of component during preview
 html,
 body {
@@ -76,30 +156,6 @@ body {
     color: #5e6c84 !important;
   }
 
-  .badge {
-    align-self: flex-start !important;
-    font-size: 0.75rem !important;
-    padding: 0.2rem 0.5rem !important;
-    border-radius: 3px !important;
-    font-weight: 600 !important;
-
-    &.priority-0 {
-      background: #e3fcef !important;
-      color: #006644 !important;
-    }
-    &.priority-1 {
-      background: #deebff !important;
-      color: #0747a6 !important;
-    }
-    &.priority-2 {
-      background: #fffae6 !important;
-      color: #ff8b00 !important;
-    }
-    &.priority-3 {
-      background: #ffebe6 !important;
-      color: #bf2600 !important;
-    }
-  }
 }
 
 .cdk-drag-placeholder {

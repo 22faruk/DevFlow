@@ -1,6 +1,5 @@
 <mat-sidenav-container class="kanban-container-layout">
   
-  <!-- AUFKLAPPBARE SIDEBAR -->
   <mat-sidenav 
     #sidenav 
     mode="side" 
@@ -9,7 +8,6 @@
     
     <div class="sidebar-header">
       <h3>Boards</h3>
-      <!-- Button zum Schließen der Sidebar -->
       <button mat-icon-button (click)="sidenav.close()">
         ✕
       </button>
@@ -27,19 +25,18 @@
 
   <mat-sidenav-content class="kanban-main">
     
-    <!-- Button zum Aufklappen der Sidebar -->
     <button mat-raised-button color="primary" (click)="sidenav.toggle()" class="toggle-btn">
       ☰
     </button>
 
     <div class="kanban-container">
-    <header class="header">
-      <h1>DevFlow Kanban Board</h1>
+    <header class="page-header">
+      <h1>Kanban Board</h1>
+      <p class="subtitle">Tasks per Drag &amp; Drop zwischen den Spalten verschieben.</p>
     </header>
 
-    <!-- Formular -->
-    <section class="task-form-card">
-      <h3>Neuen Task anlegen</h3>
+    <section class="card">
+      <h3>Neuer Task</h3>
       <form (ngSubmit)="onCreateTask()" class="task-form">
         <input 
           type="text" 
@@ -60,13 +57,12 @@
           <option [value]="TaskPriority.High">High</option>
           <option [value]="TaskPriority.Critical">Critical</option>
         </select>
-        <button type="submit">Task erstellen</button>
+        <button type="submit" class="btn">Task erstellen</button>
       </form>
     </section>
 
-    <!-- Status & Fehler -->
     @if (isLoading()) {
-      <p class="loading">Lade Tasks aus PostgreSQL...</p>
+      <p class="loading">Tasks werden geladen …</p>
     }
 
     @if (error()) {
@@ -88,7 +84,7 @@
             <div cdkDrag [cdkDragData]="task" class="task-card">
               <h4>{{ task.title }}</h4>
               <p>{{ task.description }}</p>
-              <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>
+              <span class="badge priority-{{ task.priority }}">{{ task.priority }}</span>
             </div>
           } @empty {
             <p class="empty-msg">Keine Tasks in To Do</p>
@@ -96,7 +92,6 @@
         </div>
       </div>
 
-      <!-- In Progress Column -->
       <div class="column">
         <h2>In Progress ({{ inProgressTasks().length }})</h2>
         <div 
@@ -109,7 +104,7 @@
             <div cdkDrag [cdkDragData]="task" class="task-card">
               <h4>{{ task.title }}</h4>
               <p>{{ task.description }}</p>
-              <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>
+              <span class="badge priority-{{ task.priority }}">{{ task.priority }}</span>
             </div>
           } @empty {
             <p class="empty-msg">Keine Tasks in Arbeit</p>
@@ -117,7 +112,6 @@
         </div>
       </div>
 
-      <!-- InReview Column -->
       <div class="column">
         <h2>In Review ({{ inReviewTasks().length }})</h2>
         <div 
@@ -130,15 +124,14 @@
             <div cdkDrag [cdkDragData]="task" class="task-card">
               <h4>{{ task.title }}</h4>
               <p>{{ task.description }}</p>
-              <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>
+              <span class="badge priority-{{ task.priority }}">{{ task.priority }}</span>
             </div>
           } @empty {
-            <p class="empty-msg">Keine erledigten Tasks</p>
+            <p class="empty-msg">Keine Tasks in Review</p>
           }
         </div>
       </div>
 
-      <!-- Done Column -->
       <div class="column">
         <h2>Done ({{ doneTasks().length }})</h2>
         <div 
@@ -151,7 +144,7 @@
             <div cdkDrag [cdkDragData]="task" class="task-card">
               <h4>{{ task.title }}</h4>
               <p>{{ task.description }}</p>
-              <span class="badge priority-{{ task.priority }}">Prio: {{ task.priority }}</span>
+              <span class="badge priority-{{ task.priority }}">{{ task.priority }}</span>
             </div>
           } @empty {
             <p class="empty-msg">Keine erledigten Tasks</p>

@@ -2,7 +2,7 @@
   <!-- Globale Navigation -->
   <header class="main-navbar">
     <div class="nav-brand">
-      <a routerLink="/">🚀 <strong>DevFlow</strong></a>
+      <a routerLink="/">DevFlow</a>
     </div>
     <nav class="nav-links">
       <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
@@ -14,24 +14,22 @@
     <!-- Wenn wir auf der Homepage ("/") sind, zeigen wir den Home-Inhalt -->
     @if (isHomePage) {
       <div class="home-container">
-        <section class="hero">
+        <section class="page-header">
           <h1>Willkommen bei DevFlow</h1>
-          <p>Deine Entwicklungs-Plattform mit .NET Clean Architecture & Angular Zoneless.</p>
+          <p class="subtitle">Wähle einen Bereich, um loszulegen.</p>
         </section>
 
         <div class="navigation-cards">
-          <a routerLink="/kanban" class="nav-card active">
-            <div class="card-icon">📋</div>
+          <a routerLink="/kanban" class="card nav-card">
             <h3>Kanban Board</h3>
-            <p>Aufgaben in Echtzeit verwalten mit Signals & PostgreSQL-Anbindung.</p>
-            <span class="btn-link">Board öffnen &rarr;</span>
+            <p>Aufgaben anlegen und per Drag &amp; Drop durch den Workflow bewegen.</p>
+            <span class="link">Board öffnen</span>
           </a>
 
-          <div class="nav-card disabled">
-            <div class="card-icon">📊</div>
+          <div class="card nav-card disabled">
             <h3>Analytics</h3>
-            <p>Sprint-Geschwindigkeit und Metriken.</p>
-            <span class="badge-upcoming">Demnächst</span>
+            <p>Sprint-Geschwindigkeit und Kennzahlen.</p>
+            <span class="badge">Demnächst</span>
           </div>
         </div>
       </div>
