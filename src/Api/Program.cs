@@ -1,4 +1,6 @@
 using System.Text.Json.Serialization;
+using Application.Boards.DTOs;
+using Application.Boards.Queries.GetBoards;
 using Application.Common;
 using Application.Tasks.Commands.CreateTask;
 using Application.Tasks.Commands.UpdateTaskStatus;
@@ -45,6 +47,7 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<ICommandHandler<CreateTaskCommand, TaskDto>, CreateTaskCommandHandler>();
 builder.Services.AddScoped<ICommandHandler<UpdateTaskCommand, TaskDto>, UpdateTaskCommandHandler>();
 builder.Services.AddScoped<IQueryHandler<GetTasksByBoardQuery, IEnumerable<TaskDto>>, GetTasksByBoardQueryHandler>();
+builder.Services.AddScoped<IQueryHandler<GetBoardsQuery, IEnumerable<BoardDto>>, GetBoardsQueryHandler>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
