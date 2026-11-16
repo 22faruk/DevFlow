@@ -2,8 +2,7 @@
   
   <mat-sidenav 
     #sidenav 
-    mode="side" 
-    [opened]="isSidebarOpen()" 
+    mode="side"
     class="kanban-sidebar">
     
     <div class="sidebar-header">
@@ -22,6 +21,7 @@
           }
         </mat-select>
       </mat-form-field>
+      <button matButton (click)="openDialog()">+ Create Board</button>
     </div>
   </mat-sidenav>
 

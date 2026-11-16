@@ -1,0 +1,12 @@
+<h2 mat-dialog-title>Create new board</h2>
+<mat-dialog-content>
+  <p>What's your favorite animal?</p>
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Favorite Animal</mat-label>
+    <input matInput [(ngModel)]="boardName" />
+  </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button matButton>No Thanks</button>
+  <button matButton (click)="onCreateBoard()">Create</button>
+</mat-dialog-actions>

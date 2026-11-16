@@ -1,7 +1,7 @@
 import { Service } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { inject } from '@angular/core';
-import { BoardDto } from '../board.model';
+import { BoardDto, CreateBoardCommand } from '../board.model';
 
 
 @Service()
@@ -11,6 +11,10 @@ export class BoardService {
 
     getBoards() {
         return this.http.get<BoardDto[]>(`${this.baseUrl}`);
+    }
+
+    createBoard(command: CreateBoardCommand) {
+        return this.http.post<BoardDto>(this.baseUrl, command)
     }
 
     // getTasksByBoardId() {

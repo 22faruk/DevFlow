@@ -12,6 +12,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { BoardService } from './services/board-service';
 import { BoardDto } from './board.model';
+import { MatDialog } from '@angular/material/dialog';
+import { CreateBoardDialog } from './create-board-dialog/create-board-dialog';
 
 @Component({
   selector: 'app-kanban',
@@ -25,9 +27,9 @@ export class KanbanComponent implements OnInit {
   private readonly taskService = inject(TaskService);
   private readonly boardService = inject(BoardService);
   private readonly baseUrl = 'http://localhost:5047/api/tasks';
+  private readonly dialog = inject(MatDialog)
 
   // State Management via Signals
-  isSidebarOpen = signal(false);
   readonly selectedBoardId = signal<string | null>(null);
   readonly boards = signal<BoardDto[]>([]);
   readonly tasks = signal<TaskDto[]>([]);
@@ -62,6 +64,10 @@ export class KanbanComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadBoards();
+  }
+
+  openDialog(): void {
+    this.dialog.open(CreateBoardDialog);
   }
 
   loadTasks(): void {

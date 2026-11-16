@@ -10,6 +10,7 @@ using Domain.Interfaces;
 using Infrastructure;
 using Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
+using Application.Features.Boards.Commands.CreateBoard;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -47,7 +48,10 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<ICommandHandler<CreateTaskCommand, TaskDto>, CreateTaskCommandHandler>();
 builder.Services.AddScoped<ICommandHandler<UpdateTaskCommand, TaskDto>, UpdateTaskCommandHandler>();
 builder.Services.AddScoped<IQueryHandler<GetTasksByBoardQuery, IEnumerable<TaskDto>>, GetTasksByBoardQueryHandler>();
+
 builder.Services.AddScoped<IQueryHandler<GetBoardsQuery, IEnumerable<BoardDto>>, GetBoardsQueryHandler>();
+builder.Services.AddScoped<ICommandHandler<CreateBoardCommand, BoardDto>, CreateBoardCommandHandler>();
+
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
