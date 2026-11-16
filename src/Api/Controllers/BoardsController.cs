@@ -1,5 +1,5 @@
-using Application.Boards.DTOs;
-using Application.Boards.Queries.GetBoards;
+using Application.Features.Boards.DTOs;
+using Application.Features.Boards.Queries.GetBoards;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers;

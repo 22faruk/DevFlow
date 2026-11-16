@@ -1,4 +1,4 @@
-namespace Application.Boards.DTOs;
+namespace Application.Features.Boards.DTOs;
 
 public record BoardDto(
     Guid Id,

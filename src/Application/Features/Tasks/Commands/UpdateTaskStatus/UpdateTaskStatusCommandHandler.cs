@@ -1,10 +1,10 @@
 using System.Diagnostics;
 using Application.Common;
-using Application.Tasks.DTOs;
+using Application.Features.Tasks.DTOs;
 using Domain.Entities;
 using Domain.Interfaces;
 
-namespace Application.Tasks.Commands.UpdateTaskStatus;
+namespace Application.Features.Tasks.Commands.UpdateTaskStatus;
 
 public class UpdateTaskCommandHandler : ICommandHandler<UpdateTaskCommand, TaskDto>
 {

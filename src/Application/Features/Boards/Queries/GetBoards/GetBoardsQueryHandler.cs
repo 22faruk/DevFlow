@@ -1,9 +1,9 @@
 using Application.Common;
-using Application.Boards.DTOs;
+using Application.Features.Boards.DTOs;
 using Domain.Entities;
 using Domain.Interfaces;
 
-namespace Application.Boards.Queries.GetBoards;
+namespace Application.Features.Boards.Queries.GetBoards;
 
 public class GetBoardsQueryHandler : IQueryHandler<GetBoardsQuery, IEnumerable<BoardDto>>
 {

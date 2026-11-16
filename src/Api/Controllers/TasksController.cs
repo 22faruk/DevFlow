@@ -1,8 +1,8 @@
 using Application.Common;
-using Application.Tasks.Commands.CreateTask;
-using Application.Tasks.Commands.UpdateTaskStatus;
-using Application.Tasks.DTOs;
-using Application.Tasks.Queries.GetTasksByBoard;
+using Application.Features.Tasks.Commands.CreateTask;
+using Application.Features.Tasks.Commands.UpdateTaskStatus;
+using Application.Features.Tasks.DTOs;
+using Application.Features.Tasks.Queries.GetTasksByBoard;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Api.Controllers;

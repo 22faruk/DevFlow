@@ -1,7 +1,7 @@
 using Domain.Entities;
 using TaskStatus = Domain.Entities.TaskStatus;
 
-namespace Application.Tasks.DTOs;
+namespace Application.Features.Tasks.DTOs;
 
 public record TaskDto(
     Guid Id,

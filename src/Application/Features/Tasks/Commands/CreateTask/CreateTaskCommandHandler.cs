@@ -1,9 +1,9 @@
 using Application.Common;
-using Application.Tasks.DTOs;
+using Application.Features.Tasks.DTOs;
 using Domain.Entities;
 using Domain.Interfaces;
 
-namespace Application.Tasks.Commands.CreateTask;
+namespace Application.Features.Tasks.Commands.CreateTask;
 
 public class CreateTaskCommandHandler : ICommandHandler<CreateTaskCommand, TaskDto>
 {

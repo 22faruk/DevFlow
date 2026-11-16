@@ -1,11 +1,11 @@
 using System.Text.Json.Serialization;
-using Application.Boards.DTOs;
-using Application.Boards.Queries.GetBoards;
+using Application.Features.Boards.DTOs;
+using Application.Features.Boards.Queries.GetBoards;
 using Application.Common;
-using Application.Tasks.Commands.CreateTask;
-using Application.Tasks.Commands.UpdateTaskStatus;
-using Application.Tasks.DTOs;
-using Application.Tasks.Queries.GetTasksByBoard;
+using Application.Features.Tasks.Commands.CreateTask;
+using Application.Features.Tasks.Commands.UpdateTaskStatus;
+using Application.Features.Tasks.DTOs;
+using Application.Features.Tasks.Queries.GetTasksByBoard;
 using Domain.Interfaces;
 using Infrastructure;
 using Infrastructure.Repositories;

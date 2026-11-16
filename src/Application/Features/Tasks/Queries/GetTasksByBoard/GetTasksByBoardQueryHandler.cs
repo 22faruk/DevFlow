@@ -1,9 +1,9 @@
 using Application.Common;
-using Application.Tasks.DTOs;
+using Application.Features.Tasks.DTOs;
 using Domain.Entities;
 using Domain.Interfaces;
 
-namespace Application.Tasks.Queries.GetTasksByBoard;
+namespace Application.Features.Tasks.Queries.GetTasksByBoard;
 
 public class GetTasksByBoardQueryHandler : IQueryHandler<GetTasksByBoardQuery, IEnumerable<TaskDto>>
 {
